@@ -16,6 +16,8 @@ A free, practical **security and data-protection starter kit for Malaysian small
 
 ## Screenshots
 
+![Homepage: what the kit is, how to use it in four steps, the goal, and an Explore the toolkit button](docs/screenshots/homepage.png)
+
 ![Dashboard for the fictional cafe Kopi Senja: overall readiness ring, progress by area and next steps](docs/screenshots/dashboard.png)
 
 <p>
@@ -26,7 +28,7 @@ A free, practical **security and data-protection starter kit for Malaysian small
   <img src="docs/screenshots/home.png" width="49%" alt="Start page: add your own business or explore one of five fictional examples">
   <img src="docs/screenshots/mobile.png" width="22%" alt="The dashboard on a phone">
 </p>
-<sub>All data shown is from the fictional example business Kopi Senja.</sub>
+<sub>All app data shown is from the fictional example business Kopi Senja.</sub>
 
 ## Why
 Most small businesses hold personal data (customer phone numbers, delivery addresses, CCTV, staff records) and run on a few laptops, a POS and shared Wi-Fi. Enterprise frameworks are too big for them, and the PDPA amendments added duties such as breach notification. This kit cuts the frameworks down to what a five-person business can actually do in a few weekends, with templates they can fill in.
@@ -43,7 +45,7 @@ Most small businesses hold personal data (customer phone numbers, delivery addre
 | 7 | Case studies: [five fictional small businesses](case-study/), before and after | Markdown |
 
 ## The app
-A browser-only web app: everything stays on the user's device, with no server or account. Run it with `python3 -m http.server` from the repo root and open `/app/`. See [app/README.md](app/README.md).
+A browser-only web app: everything stays on the user's device, with no server or account. Visitors first land on a short homepage (`index.html`) that explains what the kit is, how to use it in four steps and what a business gets out of it, then go into the app with "Explore the toolkit". Run it with `python3 -m http.server` from the repo root and open `/` (homepage) or `/app/` (the app). See [app/README.md](app/README.md). The look follows the [design system](docs/design-system.md): sticker style in the green "Govern" colours used for the GRC projects.
 
 - **Inventory:** devices, online accounts and personal data sets.
 - **Risk register:** 5×5 scoring and a heatmap.
@@ -58,6 +60,7 @@ A browser-only web app: everything stays on the user's device, with no server or
 
 ## Repository layout
 ```
+index.html    homepage (home.css)
 app/          the web app (no dependencies)
 tests/        unit tests (node --test)
 toolkit/      policy pack, PDPA checklist and breach plan templates

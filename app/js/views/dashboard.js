@@ -96,7 +96,7 @@ function overview(biz, { secScore, lastVerified, checklistPct, open, serious }) 
   const overall = known.length ? Math.round(known.reduce((a, b) => a + b, 0) / known.length) : null;
 
   const ring = h('div', { class: 'ring', role: 'img', 'aria-label': overall === null ? 'Readiness not yet measured' : `Overall readiness ${overall}%` },
-    h('div', { class: 'ring-inner' }, h('span', { class: 'ring-value' }, overall === null ? '–' : `${overall}%`), h('span', { class: 'ring-label' }, 'readiness')));
+    h('div', { class: 'ring-inner' }, h('span', { class: 'ring-value' }, overall === null ? '–' : `${overall}%`), h('span', { class: 'ring-label' }, overall === null ? 'readiness' : `readiness · ${status(overall)}`)));
   paint(ring, overall ?? 0);
 
   return h('div', { class: 'overview' },
@@ -110,13 +110,19 @@ function overview(biz, { secScore, lastVerified, checklistPct, open, serious }) 
         const m = h('div', { class: 'meter', role: 'img', 'aria-label': `${name} ${value ?? 0}%` });
         paint(m, value ?? 0);
         return h('li', { class: 'progress-row' },
-          h('div', { class: 'progress-top' }, h('a', { href }, name), h('span', {}, value === null ? '–' : `${value}%`)),
+          h('div', { class: 'progress-top' }, h('a', { href }, name), h('span', {}, value === null ? '–' : `${value}% · ${status(value)}`)),
           m, h('small', { class: 'help' }, detail));
       }))),
     h('section', { class: 'card' },
       h('h3', {}, 'Next steps'),
       nextSteps(biz, { secScore, lastVerified, checklistPct, open, serious })),
   );
+}
+
+// A word for each fill colour, so status is never shown by colour alone
+// ("good" green must not be mistaken for the green theme accent).
+function status(v) {
+  return v < 40 ? 'low' : v < 70 ? 'partly' : 'good';
 }
 
 // Sets the fill without an inline style attribute (blocked by the CSP).
