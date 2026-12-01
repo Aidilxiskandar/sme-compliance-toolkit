@@ -3,12 +3,127 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; base-uri 'none'">
-  <meta http-equiv="refresh" content="0; url=app/">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="A free security and personal data protection (PDPA) starter kit for Malaysian small businesses. Runs in your browser; your data stays on your device.">
   <title>SME Security Kit</title>
   <link rel="icon" href="app/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="home.css">
 </head>
 <body>
-  <p><a href="app/">Open the SME Security Kit</a></p>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="./">
+      <img class="brand-mark" src="app/logo.svg" alt="" width="40" height="40">
+      <span>SME Security Kit<small>Security &amp; PDPA</small></span>
+    </a>
+    <a class="pill-link" href="app/">Open the toolkit</a>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <p class="eyebrow">For Malaysian small businesses</p>
+        <h1 id="hero-title">Get your security and PDPA basics right</h1>
+        <p class="lead">A free, plain-language kit for cafes, shops, clinics and small offices. It shows where your business is exposed and what to fix first. You don't need an IT team.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="app/">Explore the toolkit</a>
+          <a class="btn" href="#how">How it works</a>
+        </div>
+        <p class="privacy">Runs in your browser. Nothing you enter is sent to a server.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img src="app/logo.svg" alt="" width="220" height="220">
+      </div>
+    </section>
+
+    <section id="what" class="block" aria-labelledby="what-title">
+      <h2 id="what-title">What it is</h2>
+      <p class="intro">Most small businesses hold personal data: customer phone numbers, delivery addresses, CCTV footage, staff records. Malaysia's Personal Data Protection Act (PDPA) says you have to look after it, and the 2024 amendments added new duties such as reporting data breaches. Big security frameworks are written for large companies. This kit cuts them down to what a five-person business can actually do.</p>
+      <div class="cards three">
+        <article class="card">
+          <h3>Who it's for</h3>
+          <p>Owners and managers of small Malaysian businesses with a few laptops, a POS, a shared Wi-Fi and a WhatsApp group. No technical knowledge needed.</p>
+        </article>
+        <article class="card">
+          <h3>What it covers</h3>
+          <p>Your devices and online accounts, the personal data you keep, your biggest risks, and which PDPA duties apply to you, with the source for each.</p>
+        </article>
+        <article class="card">
+          <h3>What you get</h3>
+          <p>A score, a short list of fixes with rough costs, and ready-to-print policies and a breach plan filled in with your business's details.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="how" class="block" aria-labelledby="how-title">
+      <h2 id="how-title">How to use it</h2>
+      <p class="intro">Set aside an hour or two. You can stop at any time; your progress is saved in your browser.</p>
+      <ol class="steps">
+        <li class="card step">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div>
+            <h3>Add your business</h3>
+            <p>Open the toolkit and choose <strong>Add your business</strong>. To look around first, open one of the five fictional example businesses.</p>
+            <a class="step-link" href="app/">Start in the toolkit →</a>
+          </div>
+        </li>
+        <li class="card step">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div>
+            <h3>List what you have</h3>
+            <p>Fill in your devices, online accounts and the personal data you keep. The kit works out which PDPA duties apply and flags quick problems, such as accounts without two-step login.</p>
+            <a class="step-link" href="app/#/assets">Go to the inventory →</a>
+          </div>
+        </li>
+        <li class="card step">
+          <span class="step-num" aria-hidden="true">3</span>
+          <div>
+            <h3>Answer the check-up</h3>
+            <p>Go through the PDPA checklist and the gap assessment. Each question explains how to check the real answer, not just what you think it is.</p>
+            <a class="step-link" href="app/#/assessment">Go to the gap assessment →</a>
+          </div>
+        </li>
+        <li class="card step">
+          <span class="step-num" aria-hidden="true">4</span>
+          <div>
+            <h3>Fix the top items</h3>
+            <p>Your dashboard and action plan show what to fix first and roughly what it costs. Print your policies and breach plan, and save a file to keep your work.</p>
+            <a class="step-link" href="app/#/actions">Go to the action plan →</a>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="goal" class="block" aria-labelledby="goal-title">
+      <h2 id="goal-title">The goal</h2>
+      <div class="goal">
+        <div class="card">
+          <h3>By the end, you will know</h3>
+          <ul class="ticks">
+            <li>where your business's security and data-protection gaps are</li>
+            <li>which PDPA duties apply to you, and what a data breach would require you to do</li>
+            <li>which fixes matter most, and which ones are cheap or free</li>
+            <li>what written policies and breach plan your staff should follow (the kit drafts them for you)</li>
+          </ul>
+        </div>
+        <aside class="card notice" aria-labelledby="note-title">
+          <h3 id="note-title">An honest note</h3>
+          <p>This is a free portfolio and learning project, built on public frameworks (NIST CSF 2.0, ISO/IEC 27001, CIS Controls) and the PDPA. It is <strong>not legal advice</strong> and doesn't certify compliance. For legal questions, check the official PDPA sources or ask a lawyer.</p>
+          <p>The five example businesses in the toolkit are fictional. Any resemblance to a real business is a coincidence.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="cta card" aria-labelledby="cta-title">
+      <h2 id="cta-title">Ready to see where you stand?</h2>
+      <p>Free, no sign-up, and your data never leaves your device.</p>
+      <a class="btn primary big" href="app/">Explore the toolkit</a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Data stays in your browser. Not legal advice. <a href="app/#/about">About the toolkit</a> · <a href="https://github.com/Aidilxiskandar/sme-compliance-toolkit/blob/main/docs/case-study.md">Case study</a> · <a href="https://github.com/Aidilxiskandar/sme-compliance-toolkit">Source on GitHub</a> (MIT)</p>
+  </footer>
 </body>
 </html>

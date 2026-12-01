@@ -2,7 +2,7 @@
 // Only what the browser app needs is published: no tests, tools or git metadata.
 import { cpSync, rmSync, mkdirSync, existsSync } from "node:fs";
 
-const PUBLIC = ["index.html", "app", "data", "toolkit", "case-study", "docs", "LICENSE", "README.md"];
+const PUBLIC = ["index.html", "home.css", "app", "data", "toolkit", "case-study", "docs", "LICENSE", "README.md"];
 const OUT = "dist";
 
 rmSync(OUT, { recursive: true, force: true });

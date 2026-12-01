@@ -28,5 +28,5 @@ jobs:
           node tools/build-site.mjs
           test -f dist/_headers || { echo "dist/_headers missing: security headers would not be sent"; exit 1; }
           grep -q "frame-ancestors 'none'" dist/_headers || { echo "anti-framing header missing"; exit 1; }
-          for f in index.html app/index.html app/logo.svg app/favicon.svg; do test -f "dist/$f" || { echo "dist/$f missing"; exit 1; }; done
+          for f in index.html home.css app/index.html app/logo.svg app/favicon.svg; do test -f "dist/$f" || { echo "dist/$f missing"; exit 1; }; done
           echo "dist/ ok: $(find dist -type f | wc -l) files"
