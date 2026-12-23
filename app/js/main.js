@@ -49,6 +49,21 @@ function framed() {
   try { return window.top !== window.self; } catch { return true; }
 }
 
+// The page starts with <body class="booting">, which hides the content column so
+// nothing shifts while the first render fills the sidebar and main (see styles.css).
+function reveal() {
+  document.body.classList.remove('booting');
+}
+
+async function fetchJson(url, fallback) {
+  try {
+    const res = await fetch(url);
+    return await res.json();
+  } catch {
+    return fallback;
+  }
+}
+
 async function init() {
   if (framed()) {
     clear(main);
@@ -57,30 +72,26 @@ async function init() {
       h('h2', {}, 'This app can\'t be shown inside another website'),
       h('p', {}, 'To protect your data, the SME Security Kit only works when opened directly.'),
       h('p', {}, h('a', { href: 'https://sme-compliance-toolkit.sme-compliance-toolkit.workers.dev/app/', target: '_blank', rel: 'noopener noreferrer' }, 'Open the SME Security Kit'))));
+    reveal();
     return;
   }
   try {
-    const res = await fetch('../data/controls.json');
-    controls = (await res.json()).controls || [];
-  } catch {
-    controls = [];
+    // Fetched in parallel: the page stays blank until they arrive.
+    const [controlsFile, checklistFile, bankFile] = await Promise.all([
+      fetchJson('../data/controls.json', {}),
+      fetchJson('../data/pdpa-checklist.json', {}),
+      fetchJson('../data/assessment.json', null),
+    ]);
+    controls = controlsFile?.controls || [];
+    checklistItems = checklistFile?.items || [];
+    bank = bankFile || { levels: [], questions: [] };
+    const active = store.getActive();
+    if (active) biz = await store.get(active);
+    window.addEventListener('hashchange', render);
+    await render();
+  } finally {
+    reveal();
   }
-  try {
-    const res = await fetch('../data/pdpa-checklist.json');
-    checklistItems = (await res.json()).items || [];
-  } catch {
-    checklistItems = [];
-  }
-  try {
-    const res = await fetch('../data/assessment.json');
-    bank = await res.json();
-  } catch {
-    bank = { levels: [], questions: [] };
-  }
-  const active = store.getActive();
-  if (active) biz = await store.get(active);
-  window.addEventListener('hashchange', render);
-  render();
 }
 
 async function save() {

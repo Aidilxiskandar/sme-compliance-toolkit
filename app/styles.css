@@ -55,6 +55,11 @@ body { margin: 0; font: 14.5px/1.6 var(--font-body); background: var(--page); co
 .side-foot { margin-top: auto; font-size: 12px; color: var(--side-muted); padding: 0 10px; }
 .side-foot a { color: var(--side-text); }
 .content { min-width: 0; display: flex; flex-direction: column; }
+/* Until the first render, main is empty and the sidebar holds no brand or
+   buttons. Showing the footer then would make it (and main) jump down once
+   JS fills the page: Lighthouse measured CLS 0.94 on mobile. main.js removes
+   the class after the first render. */
+.booting .content { display: none; }
 
 /* business switcher + file actions, in the sidebar under the logo */
 .side .bar { display: flex; flex-direction: column; gap: 10px; padding: 14px 10px; border-top: 2px dashed var(--ink-2); border-bottom: 2px dashed var(--ink-2); }
